@@ -235,14 +235,25 @@ func verifyManifest(t *testing.T, dir string) map[string]string {
 			t.Errorf("file %q is missing from the manifest", name)
 		}
 	}
-	if bin, err := exec.LookPath("sha256sum"); err == nil {
+	// File names containing a backslash or line break use GNU's escaped line
+	// format. Other sha256sum implementations (uutils on newer Ubuntu, the
+	// macOS tool) reject those lines, so the external cross-check only runs
+	// for ordinary names; the Go parser above covers the escaped form. The
+	// Proton export tool strips both characters from names, so real exports
+	// never produce such lines.
+	raw, err := os.ReadFile(filepath.Join(dir, sumsName))
+	if err != nil {
+		t.Fatalf("read manifest: %v", err)
+	}
+	escaped := bytes.HasPrefix(raw, []byte(`\`)) || bytes.Contains(raw, []byte("\n\\"))
+	if bin, err := exec.LookPath("sha256sum"); err == nil && !escaped {
 		cmd := exec.Command(bin, "-c", "--strict", sumsName)
 		cmd.Dir = dir
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Errorf("sha256sum -c failed: %v\n%s", err, out)
 		}
 	} else {
-		t.Log("sha256sum not installed; manifest verified by the Go parser only")
+		t.Log("sha256sum not run (not installed, or escaped names); manifest verified by the Go parser only")
 	}
 	return sums
 }
