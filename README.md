@@ -1,5 +1,7 @@
 # proton-mail-export-search
 
+[![CI](https://github.com/Blackmesa-Canteen/proton-mail-export-search/actions/workflows/ci.yml/badge.svg)](https://github.com/Blackmesa-Canteen/proton-mail-export-search/actions/workflows/ci.yml)
+
 Search a folder written by the [Proton Mail Export Tool](https://proton.me/support/proton-mail-export-tool) from the terminal, and copy the conversations you find into tidy folders of original `.eml` files, attachments included.
 
 The command is `pmf`. It runs entirely on your machine, makes no network connections, and only ever reads the export folder.

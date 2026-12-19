@@ -1,5 +1,7 @@
 # proton-mail-export-search
 
+[![CI](https://github.com/Blackmesa-Canteen/proton-mail-export-search/actions/workflows/ci.yml/badge.svg)](https://github.com/Blackmesa-Canteen/proton-mail-export-search/actions/workflows/ci.yml)
+
 在終端機裡搜尋 [Proton Mail Export Tool](https://proton.me/support/proton-mail-export-tool) 匯出的資料夾，並把找到的對話複製成整理好的資料夾，內含原始 `.eml` 檔與附件。
 
 指令是 `pmf`。它完全在本機執行，不連網路，對匯出資料夾只讀不寫。
