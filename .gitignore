@@ -1,0 +1,26 @@
+# Build output
+/pmf
+/bin/
+/dist/
+*.test
+*.out
+
+# Never commit real mail. Test data is generated at run time by internal/fixture,
+# so no message file belongs in this repository. CI enforces this as well.
+*.eml
+*.emlx
+*.mbox
+*.pgp
+*.metadata.json
+labels.json
+mail_[0-9]*/
+/export/
+/exports/
+
+# Local state
+.env
+.env.*
+.claude/
+.idea/
+.vscode/
+.DS_Store
